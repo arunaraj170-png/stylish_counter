@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Stylish Counter</title>
+
+<style>
+
+/* Animated Background */
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI;
+    background:linear-gradient(270deg,#ff6a00,#ee0979,#00c6ff,#0072ff);
+    background-size:800% 800%;
+    animation:bgmove 12s infinite alternate;
+}
+
+@keyframes bgmove{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+/* Glass Card */
+
+.counter-box{
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    color:white;
+    width:320px;
+}
+
+/* Title */
+
+h1{
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+/* Counter */
+
+#counter{
+    font-size:70px;
+    font-weight:bold;
+    margin:20px 0;
+    transition:0.3s;
+}
+
+/* Counter animation */
+
+.pop{
+    transform:scale(1.2);
+}
+
+/* Buttons */
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+/* Increase Button */
+
+.inc{
+    background:linear-gradient(45deg,#00ff87,#60efff);
+    box-shadow:0 0 10px #00ff87;
+}
+
+.inc:hover{
+    box-shadow:0 0 20px #00ff87,0 0 40px #00ff87;
+    transform:translateY(-3px);
+}
+
+/* Decrease Button */
+
+.dec{
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    box-shadow:0 0 10px #ff512f;
+}
+
+.dec:hover{
+    box-shadow:0 0 20px #ff512f,0 0 40px #ff512f;
+    transform:translateY(-3px);
+}
+
+/* Reset Button */
+
+.reset{
+    background:linear-gradient(45deg,#7f00ff,#e100ff);
+    box-shadow:0 0 10px #e100ff;
+}
+
+.reset:hover{
+    box-shadow:0 0 20px #e100ff,0 0 40px #e100ff;
+    transform:translateY(-3px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="counter-box">
+
+<h1>⚡ Stylish Counter</h1>
+
+<div id="counter">0</div>
+
+<button class="inc" onclick="increase()">Increase</button>
+<button class="dec" onclick="decrease()">Decrease</button>
+<button class="reset" onclick="reset()">Reset</button>
+
+</div>
+
+<script>
+
+let count = 0;
+const counter = document.getElementById("counter");
+
+function animate(){
+    counter.classList.add("pop");
+    setTimeout(()=>counter.classList.remove("pop"),200);
+}
+
+function increase(){
+    count++;
+    counter.innerText = count;
+    animate();
+}
+
+function decrease(){
+    count--;
+    counter.innerText = count;
+    animate();
+}
+
+function reset(){
+    count = 0;
+    counter.innerText = count;
+    animate();
+}
+
+</script>
+
+</body>
+</html>
